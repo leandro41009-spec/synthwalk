@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Synthwalk | Official Music Website</title>
+
+<meta name="description" content="Discover Synthwalk's official music, explore the latest releases and listen to the official Spotify playlist.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#050509;
+color:#fff;
+font-family:'Montserrat',sans-serif;
+overflow-x:hidden;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px 7%;
+background:#000;
+border-bottom:1px solid #20212a;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+width:190px;
+height:65px;
+object-fit:cover;
+}
+
+nav{
+display:flex;
+align-items:center;
+gap:30px;
+}
+
+nav a{
+font-size:14px;
+font-weight:600;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00eaff;
+}
+
+.spotify-header{
+background:#1ed760;
+color:#000;
+padding:12px 22px;
+border-radius:30px;
+}
+
+.spotify-header:hover{
+background:#55f78e;
+color:#000;
+}
+
+.hero{
+min-height:85vh;
+display:flex;
+align-items:center;
+position:relative;
+background:
+linear-gradient(90deg,
+rgba(3,4,12,.98) 0%,
+rgba(3,4,12,.83) 30%,
+rgba(3,4,12,.15) 85%),
+linear-gradient(0deg,#050509,transparent 35%),
+url('ownthenight.png') center 58% / cover;
+padding:80px 8%;
+}
+
+.hero-content{
+max-width:650px;
+}
+
+.tag{
+color:#00eaff;
+font-weight:700;
+font-size:13px;
+letter-spacing:4px;
+margin-bottom:22px;
+}
+
+.hero h1{
+font-size:clamp(55px,7vw,105px);
+font-weight:900;
+line-height:1;
+letter-spacing:-4px;
+margin-bottom:25px;
+}
+
+.neon{
+color:#ff6737;
+text-shadow:0 0 30px rgba(255,70,25,.4);
+}
+
+.hero p{
+font-size:19px;
+line-height:1.8;
+color:#dfdfeb;
+max-width:500px;
+margin-bottom:35px;
+}
+
+.buttons{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:18px 30px;
+border-radius:50px;
+font-weight:800;
+font-size:15px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+}
+
+.green{
+background:#1ed760;
+color:#000;
+box-shadow:0 0 25px rgba(30,215,96,.25);
+}
+
+.green:hover{
+background:#57ef8e;
+box-shadow:0 0 35px rgba(30,215,96,.5);
+}
+
+.outline{
+border:1px solid #00eaff;
+color:#00eaff;
+background:rgba(0,0,0,.5);
+}
+
+.outline:hover{
+background:#00eaff;
+color:#000;
+}
+
+section{
+padding:85px 7%;
+scroll-margin-top:85px;
+}
+
+.container{
+max-width:1250px;
+margin:auto;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:50px;
+}
+
+.section-title h2{
+font-size:clamp(32px,5vw,56px);
+font-weight:900;
+letter-spacing:-2px;
+}
+
+.section-title p{
+color:#9b9bac;
+margin-top:15px;
+line-height:1.7;
+}
+
+.section-label{
+color:#00eaff;
+font-size:12px;
+font-weight:700;
+letter-spacing:4px;
+margin-bottom:15px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:32px;
+}
+
+.card{
+background:#101018;
+border-radius:18px;
+overflow:hidden;
+border:1px solid #252534;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:#00eaff;
+box-shadow:0 10px 40px rgba(0,234,255,.16);
+}
+
+.cover{
+position:relative;
+overflow:hidden;
+aspect-ratio:1;
+}
+
+.cover img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+transition:transform .6s;
+}
+
+.card:hover img{
+transform:scale(1.06);
+}
+
+.play{
+position:absolute;
+bottom:18px;
+right:18px;
+width:58px;
+height:58px;
+background:#1ed760;
+color:black;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:23px;
+padding-left:4px;
+box-shadow:0 5px 25px #0009;
+transition:.3s;
+}
+
+.card:hover .play{
+transform:scale(1.12);
+}
+
+.card-info{
+padding:25px;
+}
+
+.card-info h3{
+font-size:22px;
+font-weight:800;
+margin-bottom:8px;
+}
+
+.artist{
+color:#a6a6b8;
+font-size:14px;
+margin-bottom:22px;
+}
+
+.listen{
+display:block;
+text-align:center;
+background:#1ed760;
+color:#000;
+padding:15px 10px;
+font-size:14px;
+font-weight:800;
+border-radius:40px;
+transition:.3s;
+}
+
+.listen:hover{
+background:#65f79a;
+}
+
+.playlist-section{
+background:
+radial-gradient(ellipse at top left,
+rgba(0,225,255,.09),transparent 60%),
+radial-gradient(ellipse at bottom right,
+rgba(255,60,20,.08),transparent 60%),
+#080810;
+}
+
+.player{
+max-width:900px;
+margin:auto;
+padding:12px;
+border-radius:22px;
+background:#11111a;
+border:1px solid #282839;
+box-shadow:0 0 40px rgba(0,220,255,.08);
+}
+
+iframe{
+display:block;
+border:0;
+border-radius:15px;
+width:100%;
+}
+
+.about{
+text-align:center;
+background:#050509;
+}
+
+.about-logo{
+width:100%;
+max-width:540px;
+display:block;
+margin:auto;
+}
+
+.about p{
+max-width:730px;
+margin:15px auto 35px;
+color:#bcbccc;
+font-size:17px;
+line-height:1.9;
+}
+
+footer{
+padding:35px 7%;
+text-align:center;
+background:#000;
+color:#888897;
+font-size:13px;
+border-top:1px solid #20202c;
+}
+
+footer a{
+color:#00eaff;
+}
+
+@media(max-width:900px){
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+nav{
+gap:18px;
+}
+
+.logo{
+width:150px;
+}
+
+.spotify-header{
+display:none;
+}
+
+}
+
+@media(max-width:600px){
+
+header{
+padding:10px 5%;
+}
+
+.logo{
+width:125px;
+height:48px;
+}
+
+nav{
+gap:14px;
+}
+
+nav a{
+font-size:12px;
+}
+
+nav a:nth-child(3){
+display:none;
+}
+
+.hero{
+min-height:78vh;
+align-items:flex-end;
+padding:100px 6% 55px;
+background:
+linear-gradient(0deg,
+#050509 0%,
+rgba(5,5,9,.9) 25%,
+rgba(5,5,9,.15) 80%),
+url('ownthenight.png') 65% center / cover;
+}
+
+.hero h1{
+font-size:59px;
+letter-spacing:-3px;
+}
+
+.hero p{
+font-size:15px;
+}
+
+.tag{
+font-size:10px;
+letter-spacing:3px;
+}
+
+.buttons{
+flex-direction:column;
+}
+
+.btn{
+width:100%;
+padding:16px;
+}
+
+section{
+padding:60px 5%;
+}
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.card{
+border-radius:12px;
+}
+
+.card-info{
+padding:13px;
+}
+
+.card-info h3{
+font-size:15px;
+min-height:38px;
+}
+
+.artist{
+font-size:12px;
+margin-bottom:14px;
+}
+
+.listen{
+font-size:11px;
+padding:12px 4px;
+}
+
+.play{
+width:40px;
+height:40px;
+font-size:16px;
+bottom:10px;
+right:10px;
+}
+
+.section-title{
+margin-bottom:30px;
+}
+
+.section-title p{
+font-size:14px;
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+*{
+transition:none!important;
+scroll-behavior:auto!important;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<a href="#home">
+<img class="logo" src="logo.webp" alt="Synthwalk">
+</a>
+
+<nav>
+
+<a href="#music">Music</a>
+<a href="#playlist">Playlist</a>
+<a href="#about">About</a>
+
+<a class="spotify-header"
+href="https://open.spotify.com/artist/1lcd0Keh9GHb10DmZYIAEY"
+target="_blank" rel="noopener">
+Spotify
+</a>
+
+</nav>
+
+</header>
+
+<main>
+
+<div class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="tag">
+SYNTHWALK • FEATURED SINGLE
+</div>
+
+<h1>
+OWN THE<br>
+<span class="neon">NIGHT</span>
+</h1>
+
+<p>
+Turn up the volume and take a midnight drive through the neon-lit world of Synthwalk.
+</p>
+
+<div class="buttons">
+
+<a class="btn green"
+href="https://open.spotify.com/track/7xuhd4nT3qr8jd3KnIYDuB"
+target="_blank" rel="noopener">
+▶ Listen on Spotify
+</a>
+
+<a class="btn outline" href="#music">
+Explore Music ↓
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<section id="music">
+
+<div class="container">
+
+<div class="section-title">
+
+<div class="section-label">
+THE MUSIC
+</div>
+
+<h2>Official Releases</h2>
+
+<p>
+Discover your next favorite Synthwalk track.
+</p>
+
+</div>
+
+
+<div class="grid">
+
+
+<!-- 01 FEELING GOLD -->
+
+<div class="card">
+
+<a href="https://open.spotify.com/track/3dkqFBe21JKzpIBF9Dfn6g"
+target="_blank" rel="noopener">
+
+<div class="cover">
+
+<img src="feelinggold.png"
+alt="Feeling Gold by Synthwalk"
+loading="lazy">
+
+<div class="play">▶</div>
+
+</div>
+
+</a>
+
+<div class="card-info">
+
+<h3>Feeling Gold</h3>
+
+<div class="artist">Synthwalk</div>
+
+<a class="listen"
+href="https://open.spotify.com/track/3dkqFBe21JKzpIBF9Dfn6g"
+target="_blank" rel="noopener">
+Listen on Spotify
+</a>
+
+</div>
+
+</div>
+
+
+<!-- 02 I NEED TO KNOW NOW -->
+
+<div class="card">
+
+<a href="https://open.spotify.com/album/1PGe4kF9EusmiQSa8L4Llc"
+target="_blank" rel="noopener">
+
+<div class="cover">
+
+<img src="Ineedtoknownow.png"
+alt="I Need to Know Now by Synthwalk"
+loading="lazy">
+
+<div class="play">▶</div>
+
+</div>
+
+</a>
+
+<div class="card-info">
+
+<h3>I Need to Know Now</h3>
+
+<div class="artist">Synthwalk</div>
+
+<a class="listen"
+href="https://open.spotify.com/album/1PGe4kF9EusmiQSa8L4Llc"
+target="_blank" rel="noopener">
+Listen on Spotify
+</a>
+
+</div>
+
+</div>
+
+
+<!-- 03 HARD TO KNOW -->
+
+<div class="card">
+
+<a href="https://open.spotify.com/track/5iE43N5ba5jbS4qy1m8twe"
+target="_blank" rel="noopener">
+
+<div class="cover">
+
+<img src="hardtoknow.png"
+alt="Hard to Know by Synthwalk"
+loading="lazy">
+
+<div class="play">▶</div>
+
+</div>
+
+</a>
+
+<div class="card-info">
+
+<h3>Hard to Know</h3>
+
+<div class="artist">Synthwalk</div>
+
+<a class="listen"
+href="https://open.spotify.com/track/5iE43N5ba5jbS4qy1m8twe"
+target="_blank" rel="noopener">
+Listen on Spotify
+</a>
+
+</div>
+
+</div>
+
+
+<!-- 04 UNTOUCHABLE FIRE -->
+
+<div class="card">
+
+<a href="https://open.spotify.com/track/60lxwVMBhSoch99zqHAiG1"
+target="_blank" rel="noopener">
+
+<div class="cover">
+
+<img src="untouchable%20fire.png"
+alt="Untouchable Fire by Synthwalk"
+loading="lazy">
+
+<div class="play">▶</div>
+
+</div>
+
+</a>
+
+<div class="card-info">
+
+<h3>Untouchable Fire</h3>
+
+<div class="artist">Synthwalk</div>
+
+<a class="listen"
+href="https://open.spotify.com/track/60lxwVMBhSoch99zqHAiG1"
+target="_blank" rel="noopener">
+Listen on Spotify
+</a>
+
+</div>
+
+</div>
+
+
+<!-- 05 OWN THE NIGHT -->
+
+<div class="card">
+
+<a href="https://open.spotify.com/track/7xuhd4nT3qr8jd3KnIYDuB"
+target="_blank" rel="noopener">
+
+<div class="cover">
+
+<img src="ownthenight.png"
+alt="Own the Night by Synthwalk"
+loading="lazy">
+
+<div class="play">▶</div>
+
+</div>
+
+</a>
+
+<div class="card-info">
+
+<h3>Own the Night</h3>
+
+<div class="artist">Synthwalk</div>
+
+<a class="listen"
+href="https://open.spotify.com/track/7xuhd4nT3qr8jd3KnIYDuB"
+target="_blank" rel="noopener">
+Listen on Spotify
+</a>
+
+</div>
+
+</div>
+
+
+<!-- 06 BACK TO YOUR HEART -->
+
+<div class="card">
+
+<a href="https://open.spotify.com/album/6hqeabYhkstqFZ3Y8uTVlL"
+target="_blank" rel="noopener">
+
+<div class="cover">
+
+<img src="Back%20to%20Your%20Heart.png"
+alt="Back to Your Heart by Synthwalk"
+loading="lazy">
+
+<div class="play">▶</div>
+
+</div>
+
+</a>
+
+<div class="card-info">
+
+<h3>Back to Your Heart</h3>
+
+<div class="artist">Synthwalk</div>
+
+<a class="listen"
+href="https://open.spotify.com/album/6hqeabYhkstqFZ3Y8uTVlL"
+target="_blank" rel="noopener">
+Listen on Spotify
+</a>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="playlist-section" id="playlist">
+
+<div class="container">
+
+<div class="section-title">
+
+<div class="section-label">
+PRESS PLAY
+</div>
+
+<h2>Official Playlist</h2>
+
+<p>
+All your favorite Synthwalk songs in one place.
+</p>
+
+</div>
+
+<div class="player">
+
+<iframe
+title="Synthwalk Official Spotify Playlist"
+src="https://open.spotify.com/embed/playlist/3bH2nyUEsjBEhGUpMlfzcf?theme=0"
+height="480"
+loading="lazy"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="about" id="about">
+
+<div class="container">
+
+<img class="about-logo"
+src="logo.webp"
+alt="Synthwalk Official Logo"
+loading="lazy">
+
+<div class="section-label">
+ABOUT SYNTHWALK
+</div>
+
+<h2>The Sound of Neon Nights</h2>
+
+<p>
+Synthwalk brings together retro-inspired melodies,
+modern pop energy and electronic sounds.
+From late-night drives to unforgettable moments
+on the dance floor, every track tells a story.
+</p>
+
+<a class="btn green"
+href="https://open.spotify.com/artist/1lcd0Keh9GHb10DmZYIAEY"
+target="_blank" rel="noopener">
+Follow on Spotify
+</a>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+<p>© 2026 Synthwalk. All rights reserved.</p>
+
+<br>
+
+<a href="#home">Back to top ↑</a>
+
+</footer>
+
+</body>
+</html>
