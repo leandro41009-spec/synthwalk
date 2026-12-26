@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Synthwalk | Official Music Website</title>
 
-<meta name="description" content="Discover Synthwalk. Explore the latest singles, electronic pop, neon sounds and the official Spotify playlist.">
+<meta name="description" content="Discover Synthwalk's latest releases, electronic pop, unforgettable melodies and the official Spotify playlist.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,13 +24,13 @@ box-sizing:border-box;
 
 html{
 scroll-behavior:smooth;
-scroll-padding-top:100px;
+scroll-padding-top:110px;
 }
 
 body{
 background:#050509;
-color:#fff;
-font-family:'Montserrat',Arial,sans-serif;
+color:white;
+font-family:Montserrat,Arial,sans-serif;
 overflow-x:hidden;
 }
 
@@ -42,7 +43,7 @@ header{
 position:sticky;
 top:0;
 z-index:100;
-background:rgba(0,0,0,.94);
+background:rgba(0,0,0,.95);
 backdrop-filter:blur(18px);
 border-bottom:1px solid #ffffff18;
 }
@@ -50,7 +51,7 @@ border-bottom:1px solid #ffffff18;
 .nav{
 max-width:1400px;
 margin:auto;
-padding:12px 5%;
+padding:10px 5%;
 display:flex;
 align-items:center;
 justify-content:space-between;
@@ -61,89 +62,68 @@ width:165px;
 display:block;
 }
 
-.nav-links{
+.navlinks{
 display:flex;
-gap:32px;
-font-weight:600;
+gap:28px;
 font-size:14px;
+font-weight:600;
 }
 
-.nav-links a:hover{
-color:#00edff;
+.navlinks a:hover{
+color:#00eaff;
 }
 
 /* HERO */
 
 .hero{
 min-height:78vh;
-position:relative;
 display:flex;
 align-items:center;
 justify-content:center;
 text-align:center;
-padding:65px 20px 90px;
-overflow:hidden;
-background:#050509;
-}
-
-.hero::before{
-content:"";
-position:absolute;
-inset:0;
+padding:60px 20px 100px;
 background:
 linear-gradient(
 180deg,
-rgba(0,0,0,.53),
-rgba(2,3,13,.53),
-#050509 100%
+rgba(0,0,0,.55),
+rgba(3,4,15,.56),
+#050509
 ),
 url('ownthenight.png') center 65% / cover;
 }
 
 .hero-content{
-position:relative;
-z-index:2;
-max-width:1000px;
 width:100%;
+max-width:950px;
 }
 
 .hero-logo{
-width:min(850px,100%);
+width:min(820px,100%);
 display:block;
-margin:0 auto;
+margin:auto;
 mix-blend-mode:screen;
-filter:drop-shadow(0 0 25px #00d9ff35);
-}
-
-.eyebrow{
-font-size:12px;
-letter-spacing:5px;
-text-transform:uppercase;
-color:#00eaff;
-font-weight:800;
-line-height:1.8;
 }
 
 .hero h1{
-font-size:clamp(27px,4.4vw,62px);
+font-size:clamp(32px,5vw,65px);
 font-weight:900;
+line-height:1.05;
 letter-spacing:-1.5px;
-line-height:1.1;
-margin:10px 0 20px;
 text-transform:uppercase;
+margin-bottom:22px;
 }
 
 .orange{
-color:#ff6838;
-text-shadow:0 0 30px #ff4a1745;
+color:#ff6935;
+text-shadow:0 0 30px #ff531a45;
 }
 
 .hero p{
+color:#dedee9;
 font-size:17px;
 line-height:1.8;
-color:#d1d1df;
-max-width:590px;
-margin:0 auto 35px;
+max-width:600px;
+margin:0 auto 36px;
 }
 
 .actions{
@@ -151,91 +131,85 @@ display:flex;
 justify-content:center;
 align-items:center;
 flex-wrap:wrap;
-gap:24px;
+gap:25px;
 }
 
 /* 3D BUTTONS */
 
 .btn{
 display:inline-flex;
-align-items:center;
 justify-content:center;
+align-items:center;
 gap:10px;
-padding:18px 31px;
-border-radius:50px;
-font-size:14px;
+padding:17px 28px;
+border-radius:60px;
 font-weight:800;
+font-size:14px;
 position:relative;
 cursor:pointer;
+border:1px solid #ffffff60;
 transition:transform .2s ease;
-border:1px solid #ffffff55;
-isolation:isolate;
+animation:pulse 2.3s ease-in-out infinite;
 }
 
-.btn::before{
-content:"";
-position:absolute;
-inset:-2px;
-border-radius:inherit;
-z-index:-1;
-pointer-events:none;
-animation:pulse 2.4s ease-in-out infinite;
-box-shadow:0 0 30px var(--glow);
-}
-
-.btn-green{
---glow:#1ed76099;
+.green{
+color:#031b0c;
 background:linear-gradient(
 180deg,
-#69ff9e 0%,
-#25e86b 45%,
-#10bb4b 100%
+#85ffad,
+#2cec73 38%,
+#13ca55 75%,
+#0eb94a
 );
-color:#021608;
-box-shadow:
-0 7px 0 #087531,
-0 13px 24px #000b,
-inset 0 2px 3px #ffffff90,
-inset 0 -3px 5px #00853165;
+--glow:#1ed76088;
+--depth:#087b32;
 }
 
-.btn-blue{
+.blue{
+color:#001820;
+background:linear-gradient(
+180deg,
+#9cffff,
+#00eaff,
+#00afce
+);
 --glow:#00eaff88;
-background:linear-gradient(
-180deg,
-#8bfaff,
-#00e8ff 45%,
-#00a9cc
-);
-color:#00151c;
-box-shadow:
-0 7px 0 #00627b,
-0 13px 24px #000b,
-inset 0 2px 3px #ffffff90;
-}
-
-.btn:hover{
-transform:translateY(-4px) scale(1.035);
-filter:brightness(1.1);
-}
-
-.btn:active{
-transform:translateY(5px);
-box-shadow:0 2px 0 #064526;
+--depth:#006b80;
 }
 
 @keyframes pulse{
+
 0%,100%{
-opacity:.4;
-transform:scale(1);
-}
-50%{
-opacity:1;
-transform:scale(1.055);
-}
+box-shadow:
+0 7px 0 var(--depth),
+0 13px 22px #000b,
+0 0 12px var(--glow),
+inset 0 2px 3px #ffffff90;
 }
 
-.spotify-icon{
+50%{
+box-shadow:
+0 7px 0 var(--depth),
+0 15px 28px #000b,
+0 0 34px var(--glow),
+0 0 55px var(--glow),
+inset 0 2px 3px #ffffff90;
+}
+
+}
+
+.btn:hover{
+transform:translateY(-4px) scale(1.04);
+filter:brightness(1.12);
+}
+
+.btn:active{
+animation:none;
+transform:translateY(5px);
+box-shadow:0 2px 0 var(--depth);
+}
+
+.btn svg{
 width:23px;
 height:23px;
 flex-shrink:0;
@@ -243,28 +217,42 @@ flex-shrink:0;
 
 /* MUSIC */
 
-.music{
-max-width:1250px;
+.container{
+max-width:1260px;
 margin:auto;
-padding:75px 30px 100px;
+padding:0 30px;
 }
 
-.section-heading{
+.music-section{
+padding:80px 0;
+}
+
+.heading{
 text-align:center;
-margin-bottom:55px;
+margin-bottom:50px;
 }
 
-.section-heading h2{
-font-size:clamp(34px,5vw,60px);
+.label{
+color:#00eaff;
+font-size:12px;
+font-weight:800;
+letter-spacing:4px;
+text-transform:uppercase;
+line-height:1.8;
+}
+
+.heading h2{
+font-size:clamp(34px,5vw,58px);
 font-weight:900;
 text-transform:uppercase;
 letter-spacing:-1.5px;
 margin:12px 0;
 }
 
-.section-heading p{
-color:#aaaabc;
-font-size:15px;
+.heading p{
+color:#aaaabd;
+font-size:16px;
+line-height:1.7;
 }
 
 .grid{
@@ -273,100 +261,91 @@ grid-template-columns:repeat(3,minmax(0,1fr));
 gap:32px;
 }
 
-.card{
+/* NEW RELEASES */
+
+.new-card{
 background:linear-gradient(
-155deg,
-#151523,
-#0b0b13
+145deg,
+#161625,
+#0a0a12
 );
-border:1px solid #ffffff15;
-border-radius:22px;
-overflow:hidden;
+border:1px solid #ffffff20;
+padding:14px 14px 35px;
+border-radius:24px;
 text-align:center;
-padding-bottom:35px;
-transition:
-transform .35s ease,
-border-color .35s ease,
-box-shadow .35s ease;
+transition:.35s;
+min-width:0;
 }
 
-.card:hover{
-transform:translateY(-9px);
-border-color:#00eaff75;
+.new-card:hover{
+transform:translateY(-8px);
+border-color:#00eaff90;
 box-shadow:
-0 20px 50px #0009,
-0 0 30px #00eaff18;
+0 20px 40px #0009,
+0 0 30px #00eaff22;
 }
 
-.cover{
-overflow:hidden;
-aspect-ratio:1;
-display:block;
-}
-
-.cover img{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
-transition:transform .6s ease;
-}
-
-.card:hover .cover img{
-transform:scale(1.06);
-}
-
-.card h3{
-font-size:22px;
+.new-badge{
+display:inline-block;
+margin:8px 0 18px;
+padding:7px 16px;
+font-size:10px;
 font-weight:800;
-margin:25px 10px 9px;
+letter-spacing:2px;
+border-radius:40px;
+color:#ff865b;
+background:#ff55151a;
+border:1px solid #ff55154a;
 }
 
-.card p{
-color:#00eaff;
-font-size:11px;
-letter-spacing:3px;
-font-weight:700;
+.new-card iframe{
+width:100%;
+height:352px;
+display:block;
+border:0;
+border-radius:12px;
 margin-bottom:25px;
 }
 
+.new-card .btn,
 .card .btn{
 font-size:13px;
-padding:15px 25px;
+padding:15px 24px;
 }
 
-.card:nth-child(2) .btn::before{
+.grid > :nth-child(2) .btn,
+.grid > :nth-child(5) .btn{
 animation-delay:.6s;
 }
 
-.card:nth-child(3) .btn::before{
+.grid > :nth-child(3) .btn,
+.grid > :nth-child(6) .btn{
 animation-delay:1.2s;
 }
 
-/* FEATURED PLAYLIST */
+/* PLAYLIST */
 
 .playlist{
 position:relative;
-isolation:isolate;
 overflow:hidden;
-margin:90px 0;
+margin:35px 0;
 border-radius:30px;
 padding:65px 45px;
 background:
 radial-gradient(
-ellipse at 10% 50%,
+ellipse at left,
 #00eaff20,
-transparent 60%
+transparent 65%
 ),
 radial-gradient(
-ellipse at 95% 50%,
-#ff480d23,
+ellipse at right,
+#ff510c22,
 transparent 65%
 ),
 #0b0b17;
-border:1px solid #00eaff45;
+border:1px solid #00eaff50;
 box-shadow:
-0 0 50px #00eaff12,
+0 0 55px #00eaff14,
 0 25px 65px #000a;
 }
 
@@ -380,8 +359,8 @@ height:3px;
 background:linear-gradient(
 90deg,
 #00eaff,
-#6a66ff,
-#ff562a
+#9b55ff,
+#ff5b23
 );
 }
 
@@ -393,19 +372,28 @@ gap:45px;
 }
 
 .playlist h2{
-font-size:clamp(34px,4vw,55px);
+font-size:clamp(35px,4vw,55px);
 font-weight:900;
+line-height:1.08;
 text-transform:uppercase;
-line-height:1.07;
 letter-spacing:-1.5px;
 margin:18px 0;
 }
 
 .playlist p{
+color:#c8c8d5;
 font-size:16px;
 line-height:1.8;
-color:#c1c1d1;
-margin-bottom:30px;
+margin-bottom:32px;
+}
+
+.playlist iframe{
+width:100%;
+height:352px;
+border:0;
+border-radius:14px;
+display:block;
+box-shadow:0 20px 40px #0008;
 }
 
 .playlist .btn{
@@ -413,17 +401,86 @@ padding:20px 32px;
 font-size:15px;
 }
 
-.player{
+/* ORIGINAL SINGLES */
+
+.card{
+background:linear-gradient(
+155deg,
+#151523,
+#0b0b13
+);
+border:1px solid #ffffff18;
+border-radius:22px;
 overflow:hidden;
-border-radius:15px;
-box-shadow:0 18px 40px #0008;
+text-align:center;
+padding-bottom:35px;
+transition:.35s;
+min-width:0;
 }
 
-.player iframe{
-width:100%;
-height:352px;
+.card:hover{
+transform:translateY(-9px);
+border-color:#00eaff75;
+box-shadow:
+0 20px 50px #0009,
+0 0 30px #00eaff18;
+}
+
+.cover{
 display:block;
-border:0;
+overflow:hidden;
+aspect-ratio:1;
+}
+
+.cover img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+transition:transform .6s ease;
+}
+
+.card:hover img{
+transform:scale(1.06);
+}
+
+.card h3{
+font-size:22px;
+font-weight:800;
+margin:25px 10px 9px;
+}
+
+.card p{
+color:#00eaff;
+font-size:11px;
+font-weight:700;
+letter-spacing:3px;
+margin-bottom:25px;
+}
+
+/* FOLLOW */
+
+.follow{
+text-align:center;
+padding:65px 20px 100px;
+background:radial-gradient(
+ellipse at center,
+#00eaff0c,
+transparent 70%
+);
+}
+
+.follow h2{
+font-size:clamp(30px,4vw,48px);
+font-weight:900;
+margin-bottom:16px;
+text-transform:uppercase;
+}
+
+.follow p{
+color:#aaaabd;
+margin-bottom:32px;
+line-height:1.7;
 }
 
 /* FOOTER */
@@ -432,11 +489,11 @@ footer{
 text-align:center;
 background:#020204;
 border-top:1px solid #ffffff15;
-padding:55px 20px;
+padding:45px 20px;
 }
 
 footer img{
-width:210px;
+width:200px;
 display:block;
 margin:0 auto 15px;
 }
@@ -444,14 +501,7 @@ margin:0 auto 15px;
 footer p{
 font-size:12px;
 color:#88889a;
-margin-top:30px;
 line-height:1.8;
-}
-
-footer a{
-color:#00eaff;
-font-size:14px;
-font-weight:700;
 }
 
 a:focus-visible{
@@ -459,21 +509,13 @@ outline:3px solid white;
 outline-offset:6px;
 }
 
-/* MOBILE */
+/* TABLET */
 
-@media(max-width:900px){
+@media(max-width:1000px){
 
 .grid{
-gap:16px;
-}
-
-.card h3{
-font-size:17px;
-}
-
-.card .btn{
-font-size:12px;
-padding:14px 17px;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:24px;
 }
 
 .playlist-inner{
@@ -487,19 +529,21 @@ padding:45px 30px;
 
 }
 
+/* MOBILE */
+
 @media(max-width:700px){
 
 .nav{
-padding:10px 5%;
+padding:10px 4%;
 }
 
 .nav img{
-width:125px;
+width:115px;
 }
 
-.nav-links{
-font-size:12px;
-gap:18px;
+.navlinks{
+font-size:11px;
+gap:13px;
 }
 
 .hero{
@@ -511,50 +555,58 @@ padding:65px 18px 80px;
 font-size:14px;
 }
 
-.eyebrow{
-font-size:10px;
-letter-spacing:3px;
-}
-
 .hero h1{
-font-size:33px;
+font-size:32px;
 }
 
 .actions{
 flex-direction:column;
-gap:24px;
+gap:25px;
 }
 
 .actions .btn{
 width:min(280px,95%);
 }
 
-.music{
-padding:50px 18px 75px;
+.container{
+padding:0 16px;
+}
+
+.music-section{
+padding:55px 0;
+}
+
+.heading{
+margin-bottom:35px;
+}
+
+.heading p{
+font-size:14px;
+}
+
+.label{
+font-size:10px;
+letter-spacing:3px;
 }
 
 .grid{
 grid-template-columns:1fr;
-gap:35px;
+gap:32px;
 }
 
-.card{
+.card,
+.new-card{
 width:100%;
-max-width:430px;
+max-width:440px;
 margin:auto;
 }
 
 .card h3{
-font-size:23px;
-}
-
-.card .btn{
-font-size:14px;
-padding:16px 28px;
+font-size:22px;
 }
 
 .playlist{
-margin:65px 0;
+margin:35px 0;
 padding:45px 16px;
 border-radius:22px;
 }
@@ -572,10 +624,6 @@ font-size:13px;
 padding:18px 22px;
 }
 
-.section-heading{
-margin-bottom:35px;
-}
-
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -584,6 +632,11 @@ margin-bottom:35px;
 animation:none !important;
 transition:none !important;
 scroll-behavior:auto !important;
+}
+
+.btn{
+box-shadow:0 7px 0 var(--depth),
+0 10px 25px var(--glow);
 }
 
 }
@@ -610,21 +663,26 @@ aria-hidden="true">
 </svg>
 
 <header>
+
 <div class="nav">
 
 <a href="#top">
 <img src="logo.webp" alt="Synthwalk">
 </a>
 
-<nav class="nav-links">
-<a href="#music">Music</a>
+<nav class="navlinks">
+<a href="#releases">New Releases</a>
 <a href="#playlist">Playlist</a>
+<a href="#music">Music</a>
 </nav>
 
 </div>
+
 </header>
 
 <main>
+
+<!-- HERO -->
 
 <section class="hero">
 
@@ -646,18 +704,19 @@ Welcome to the sound of Synthwalk.
 
 <div class="actions">
 
-<a class="btn btn-green"
+<a class="btn green"
 href="https://open.spotify.com/artist/1lcd0Keh9GHb10DmZYIAEY"
 target="_blank" rel="noopener noreferrer">
 
-<svg class="spotify-icon" aria-hidden="true">
+<svg aria-hidden="true">
 <use href="#spotify"></use>
 </svg>
 
 Listen on Spotify
+
 </a>
 
-<a class="btn btn-blue" href="#music">
+<a class="btn blue" href="#releases">
 Explore Music ↓
 </a>
 
@@ -667,117 +726,31 @@ Explore Music ↓
 
 </section>
 
-<section class="music" id="music">
+<div class="container">
 
-<div class="section-heading">
+<!-- NEW RELEASES -->
 
-<div class="eyebrow">
-Discover the sound
+<section class="music-section" id="releases">
+
+<div class="heading">
+
+<div class="label">
+Fresh from Synthwalk
 </div>
 
 <h2>
-Official <span class="orange">Singles</span>
+New <span class="orange">Releases</span>
 </h2>
 
 <p>
-Find your favorite track.
+Six new tracks. Find your next favorite song.
 </p>
 
 </div>
 
-<div class="grid">
+<div class="grid" id="new-tracks"></div>
 
-<!-- FEELING GOLD -->
-
-<article class="card">
-
-<a class="cover"
-href="https://open.spotify.com/track/3dkqFBe21JKzpIBF9Dfn6g"
-target="_blank" rel="noopener noreferrer">
-
-<img src="feelinggold.png"
-alt="Feeling Gold by Synthwalk"
-loading="lazy">
-
-</a>
-
-<h3>Feeling Gold</h3>
-<p>SYNTHWALK • SINGLE</p>
-
-<a class="btn btn-green"
-href="https://open.spotify.com/track/3dkqFBe21JKzpIBF9Dfn6g"
-target="_blank" rel="noopener noreferrer">
-
-<svg class="spotify-icon" aria-hidden="true">
-<use href="#spotify"></use>
-</svg>
-
-Listen on Spotify
-</a>
-
-</article>
-
-<!-- UNTOUCHABLE FIRE -->
-
-<article class="card">
-
-<a class="cover"
-href="https://open.spotify.com/track/60lxwVMBhSoch99zqHAiG1"
-target="_blank" rel="noopener noreferrer">
-
-<img src="untouchable%20fire.png"
-alt="Untouchable Fire by Synthwalk"
-loading="lazy">
-
-</a>
-
-<h3>Untouchable Fire</h3>
-<p>SYNTHWALK • SINGLE</p>
-
-<a class="btn btn-green"
-href="https://open.spotify.com/track/60lxwVMBhSoch99zqHAiG1"
-target="_blank" rel="noopener noreferrer">
-
-<svg class="spotify-icon" aria-hidden="true">
-<use href="#spotify"></use>
-</svg>
-
-Listen on Spotify
-</a>
-
-</article>
-
-<!-- HARD TO KNOW -->
-
-<article class="card">
-
-<a class="cover"
-href="https://open.spotify.com/track/5iE43N5ba5jbS4qy1m8twe"
-target="_blank" rel="noopener noreferrer">
-
-<img src="hardtoknow.png"
-alt="Hard to Know by Synthwalk"
-loading="lazy">
-
-</a>
-
-<h3>Hard to Know</h3>
-<p>SYNTHWALK • SINGLE</p>
-
-<a class="btn btn-green"
-href="https://open.spotify.com/track/5iE43N5ba5jbS4qy1m8twe"
-target="_blank" rel="noopener noreferrer">
-
-<svg class="spotify-icon" aria-hidden="true">
-<use href="#spotify"></use>
-</svg>
-
-Listen on Spotify
-</a>
-
-</article>
-
-</div>
+</section>
 
 <!-- OFFICIAL PLAYLIST -->
 
@@ -787,7 +760,7 @@ Listen on Spotify
 
 <div>
 
-<div class="eyebrow">
+<div class="label">
 The official collection
 </div>
 
@@ -803,20 +776,19 @@ to the dance floor, take Synthwalk with you
 wherever you go.
 </p>
 
-<a class="btn btn-green"
+<a class="btn green"
 href="https://open.spotify.com/playlist/3bH2nyUEsjBEhGUpMlfzcf"
 target="_blank" rel="noopener noreferrer">
 
-<svg class="spotify-icon" aria-hidden="true">
+<svg aria-hidden="true">
 <use href="#spotify"></use>
 </svg>
 
 Play on Spotify
+
 </a>
 
 </div>
-
-<div class="player">
 
 <iframe
 title="Synthwalk Official Spotify Playlist"
@@ -827,105 +799,58 @@ loading="lazy">
 
 </div>
 
+</section>
+
+<!-- PREVIOUS SINGLES -->
+
+<section class="music-section" id="music">
+
+<div class="heading">
+
+<div class="label">
+Discover the sound
 </div>
+
+<h2>
+More <span class="orange">Singles</span>
+</h2>
+
+<p>
+Keep the music going.
+</p>
+
+</div>
+
+<div class="grid" id="original-tracks"></div>
 
 </section>
 
-<!-- SECOND ROW -->
-
-<div class="grid">
-
-<!-- OWN THE NIGHT -->
-
-<article class="card">
-
-<a class="cover"
-href="https://open.spotify.com/track/7xuhd4nT3qr8jd3KnIYDuB"
-target="_blank" rel="noopener noreferrer">
-
-<img src="ownthenight.png"
-alt="Own the Night by Synthwalk"
-loading="lazy">
-
-</a>
-
-<h3>Own the Night</h3>
-<p>SYNTHWALK • SINGLE</p>
-
-<a class="btn btn-green"
-href="https://open.spotify.com/track/7xuhd4nT3qr8jd3KnIYDuB"
-target="_blank" rel="noopener noreferrer">
-
-<svg class="spotify-icon" aria-hidden="true">
-<use href="#spotify"></use>
-</svg>
-
-Listen on Spotify
-</a>
-
-</article>
-
-<!-- I NEED TO KNOW NOW -->
-
-<article class="card">
-
-<a class="cover"
-href="https://open.spotify.com/album/1PGe4kF9EusmiQSa8L4Llc"
-target="_blank" rel="noopener noreferrer">
-
-<img src="Ineedtoknownow.png"
-alt="I Need to Know Now by Synthwalk"
-loading="lazy">
-
-</a>
-
-<h3>I Need to Know Now</h3>
-<p>SYNTHWALK • SINGLE</p>
-
-<a class="btn btn-green"
-href="https://open.spotify.com/album/1PGe4kF9EusmiQSa8L4Llc"
-target="_blank" rel="noopener noreferrer">
-
-<svg class="spotify-icon" aria-hidden="true">
-<use href="#spotify"></use>
-</svg>
-
-Listen on Spotify
-</a>
-
-</article>
-
-<!-- BACK TO YOUR HEART -->
-
-<article class="card">
-
-<a class="cover"
-href="https://open.spotify.com/album/6hqeabYhkstqFZ3Y8uTVlL"
-target="_blank" rel="noopener noreferrer">
-
-<img src="Back%20to%20Your%20Heart.png"
-alt="Back to Your Heart by Synthwalk"
-loading="lazy">
-
-</a>
-
-<h3>Back to Your Heart</h3>
-<p>SYNTHWALK • SINGLE</p>
-
-<a class="btn btn-green"
-href="https://open.spotify.com/album/6hqeabYhkstqFZ3Y8uTVlL"
-target="_blank" rel="noopener noreferrer">
-
-<svg class="spotify-icon" aria-hidden="true">
-<use href="#spotify"></use>
-</svg>
-
-Listen on Spotify
-</a>
-
-</article>
-
 </div>
+
+<!-- FOLLOW -->
+
+<section class="follow">
+
+<h2>
+Stay <span class="orange">Connected</span>
+</h2>
+
+<p>
+Follow Synthwalk on Spotify and be the first
+to hear new releases.
+</p>
+
+<a class="btn green"
+href="https://open.spotify.com/artist/1lcd0Keh9GHb10DmZYIAEY"
+target="_blank" rel="noopener noreferrer">
+
+<svg aria-hidden="true">
+<use href="#spotify"></use>
+</svg>
+
+Follow on Spotify
+
+</a>
 
 </section>
 
@@ -933,15 +858,8 @@ Listen on Spotify
 
 <footer>
 
-<img src="logo.webp"
-alt="Synthwalk"
-loading="lazy">
-
-<a href="https://open.spotify.com/artist/1lcd0Keh9GHb10DmZYIAEY"
-target="_blank" rel="noopener noreferrer">
-
-Follow Synthwalk on Spotify ↗
-
+<a href="#top">
+<img src="logo.webp" alt="Synthwalk" loading="lazy">
 </a>
 
 <p>
@@ -949,6 +867,149 @@ Follow Synthwalk on Spotify ↗
 </p>
 
 </footer>
+
+<script>
+
+/* NEW SPOTIFY TRACKS */
+
+const newTracks = [
+
+"7Bk2jPLiYk7FnMzuAbN7d0",
+
+"5cMw0UlNtv9CbsN8nLEiWE",
+
+"6QmmZePGlidrAeetdy9yKS",
+
+"4dvO3uOJr1f8mP304BM149",
+
+"14orDMqqD6cwK3WfZyb42D",
+
+"6lOSV0teMgwOdZmG3TA0op"
+
+];
+
+/* ORIGINAL SINGLES */
+
+const originalTracks = [
+
+{
+name:"Feeling Gold",
+image:"feelinggold.png",
+url:"https://open.spotify.com/track/3dkqFBe21JKzpIBF9Dfn6g"
+},
+
+{
+name:"Untouchable Fire",
+image:"untouchable%20fire.png",
+url:"https://open.spotify.com/track/60lxwVMBhSoch99zqHAiG1"
+},
+
+{
+name:"Hard to Know",
+image:"hardtoknow.png",
+url:"https://open.spotify.com/track/5iE43N5ba5jbS4qy1m8twe"
+},
+
+{
+name:"Own the Night",
+image:"ownthenight.png",
+url:"https://open.spotify.com/track/7xuhd4nT3qr8jd3KnIYDuB"
+},
+
+{
+name:"I Need to Know Now",
+image:"Ineedtoknownow.png",
+url:"https://open.spotify.com/album/1PGe4kF9EusmiQSa8L4Llc"
+},
+
+{
+name:"Back to Your Heart",
+image:"Back%20to%20Your%20Heart.png",
+url:"https://open.spotify.com/album/6hqeabYhkstqFZ3Y8uTVlL"
+}
+
+];
+
+/* SPOTIFY BUTTON */
+
+function spotifyButton(url){
+
+return `
+
+<a class="btn green"
+href="${url}"
+target="_blank"
+rel="noopener noreferrer">
+
+<svg aria-hidden="true">
+<use href="#spotify"></use>
+</svg>
+
+Listen on Spotify
+
+</a>
+
+`;
+
+}
+
+/* DISPLAY NEW RELEASES */
+
+document.getElementById("new-tracks").innerHTML =
+newTracks.map((id,index) => `
+
+<article class="new-card">
+
+<div class="new-badge">
+NEW RELEASE
+</div>
+
+<iframe
+title="Synthwalk new release ${index+1}"
+src="https://open.spotify.com/embed/track/${id}?utm_source=generator"
+width="100%"
+height="352"
+allowfullscreen
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+loading="lazy">
+</iframe>
+
+${spotifyButton("https://open.spotify.com/track/"+id)}
+
+</article>
+
+`).join("");
+
+/* DISPLAY ORIGINAL SINGLES */
+
+document.getElementById("original-tracks").innerHTML =
+originalTracks.map(track => `
+
+<article class="card">
+
+<a class="cover"
+href="${track.url}"
+target="_blank"
+rel="noopener noreferrer">
+
+<img
+src="${track.image}"
+alt="${track.name} by Synthwalk"
+loading="lazy">
+
+</a>
+
+<h3>${track.name}</h3>
+
+<p>SYNTHWALK • SINGLE</p>
+
+${spotifyButton(track.url)}
+
+</article>
+
+`).join("");
+
+</script>
 
 </body>
 </html>
